@@ -18,7 +18,8 @@ public class CorsConfig {
         // Use patterns so http(s)/ports/localhost/127.* all work during dev
         cfg.setAllowedOriginPatterns(List.of(
                 "http://localhost:*",
-                "http://127.0.0.1:*"
+                "http://127.0.0.1:*",
+                "https://parksharemongo.netlify.app/login.html"
         ));
         cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));

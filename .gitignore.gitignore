@@ -1,0 +1,17 @@
+# --- Java / Maven ---
+target/
+*.log
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+.mvn/wrapper/maven-wrapper.jar
+
+# --- Node / Vite (if you add one later) ---
+node_modules/
+dist/
+
+# --- OS junk files ---
+.DS_Store
+Thumbs.db

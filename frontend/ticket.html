@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking Ticket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ticket">
+<nav>
+  <a href="home.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="book-slot.html">Book Slot</a>
+  <a href="payment.html">Payment</a>
+  <a href="#" onclick="Auth.logout()">Logout</a>
+</nav>
+
+<div class="container card">
+  <div class="ticket">
+    <h2>Parking Ticket</h2>
+    <table>
+      <tr><td><strong>ID</strong></td><td id="tk-id"></td></tr>
+      <tr><td><strong>Slot</strong></td><td id="tk-slot"></td></tr>
+      <tr><td><strong>Size</strong></td><td id="tk-size"></td></tr>
+      <tr><td><strong>User</strong></td><td id="tk-user"></td></tr>
+      <tr><td><strong>Start</strong></td><td id="tk-start"></td></tr>
+      <tr><td><strong>End</strong></td><td id="tk-end"></td></tr>
+      <tr><td><strong>Price</strong></td><td id="tk-price"></td></tr>
+      <tr><td><strong>Status</strong></td><td id="tk-status"></td></tr>
+    </table>
+    <div style="text-align:center; margin-top:20px;">
+      <button onclick="window.print()">Print Ticket</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<!--<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const id = new URLSearchParams(location.search).get('booking');
+  if(!id) return alert('No booking specified.');
+
+  try {
+    const b = await api(`/bookings/${id}`);
+    document.getElementById('tk-id').textContent = b.id;
+    document.getElementById('tk-slot').textContent = b.slot?.location || '-';
+    document.getElementById('tk-size').textContent = b.slot?.size || '-';
+    document.getElementById('tk-user').textContent = b.userEmail;
+    document.getElementById('tk-start').textContent = new Date(b.startTime).toLocaleString();
+    document.getElementById('tk-end').textContent = new Date(b.endTime).toLocaleString();
+    document.getElementById('tk-price').textContent = (b.price||0) + ' Rs';
+    document.getElementById('tk-status').textContent = b.status;
+  } catch (e) {
+    alert('Error loading ticket: ' + e.message);
+  }
+});
+</script>-->
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const id = new URLSearchParams(location.search).get('booking');
+  if (!id) {
+    alert('No booking specified.');
+    return;
+  }
+
+  try {
+    // 1) get the booking (has only slotId)
+    const b = await api(`/bookings/${id}`);
+
+    // 2) look up the slot
+    let slot = null;
+    try { slot = await api(`/slots/${b.slotId}`); } catch (_) {}
+
+    // 3) fill the ticket
+    document.getElementById('tk-id').textContent = b.id;
+
+    const slotLabel = slot
+      ? `${slot.location} • ${slot.size} `
+      : (b.slotId || '-');
+
+    document.getElementById('tk-slot').textContent = slotLabel;
+    document.getElementById('tk-size').textContent = slot?.size ?? '-';
+
+    document.getElementById('tk-user').textContent  = b.userEmail || '-';
+    document.getElementById('tk-start').textContent = new Date(b.startTime).toLocaleString();
+    document.getElementById('tk-end').textContent   = new Date(b.endTime).toLocaleString();
+    document.getElementById('tk-price').textContent = (b.price || 0) + ' Rs';
+    document.getElementById('tk-status').textContent = b.status || '-';
+  } catch (e) {
+    alert('Error loading ticket: ' + e.message);
+    console.error(e);
+  }
+});
+</script>
+
+</body>
+</html>

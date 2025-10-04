@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkShare — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <p style="font-size:22px;"><b> ParkShare</b></p>
+  <div class="container">
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="add-slot.html">Add Slot</a>
+      <a href="book-slot.html">Book Slot</a>
+      <a href="payment.html">Payment</a>
+      <a href="#" onclick="Auth.logout()">Logout</a>
+    </nav>
+    <h2>Welcome, <span id="me-email">Guest</span></h2>
+    <p>Use the navigation to manage parking slots and bookings.</p>
+    
+    <div style="text-align:center; margin-top:20px;">
+      <img src="webimages/c1.jpg" 
+           alt="ParkShare illustration"
+           style="max-width:100%; height:auto; border:1px solid #ccc; border-radius:8px;">
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+  <script>Auth.require();</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Payment — ParkShare</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="payment">
+  <p style="font-size:22px;"><b> ParkShare</b></p>
+  <div class="container">
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="add-slot.html">Add Slot</a>
+      <a href="book-slot.html">Book Slot</a>
+      <a href="#" onclick="Auth.logout()">Logout</a>
+    </nav>
+
+    <h2 style="text-align:center;">Payment</h2>
+    <p>Click <b>Pay</b> on an unpaid booking to mark it as paid.</p>
+
+    <h3>Unpaid Bookings</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Slot</th>
+          <th>Amount (LKR)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="pay-tbody"></tbody>
+    </table>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register | ParkShare</title>
+
+  <!-- Optional: set your API base here; remove if you hardcode in app.js -->
+  <meta name="api-base" content="http://localhost:8080/api">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="register">
+  <div class="container">
+    <h2>Create your account</h2>
+
+    <form id="register-form">
+      <label>Name</label>
+      <input id="reg-name" type="text" placeholder="Jane Doe" required />
+
+      <label>Email</label>
+      <input id="reg-email" type="email" placeholder="jane@example.com" required />
+
+      <label>Password</label>
+      <input id="reg-password" type="password" placeholder="••••••••" required />
+
+      <button id="reg-btn" type="submit">Create account</button>
+      <p id="reg-error" class="error" style="color:#c00;margin-top:10px;"></p>
+    </form>
+
+    <p style="margin-top:16px">
+      Already have an account? <a href="login.html">Log in</a>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('register-form');
+      const btn  = document.getElementById('reg-btn');
+      const err  = document.getElementById('reg-error');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        err.textContent = '';
+        btn.disabled = true;
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value;
+
+        try {
+          await Auth.register(name, email, password);
+          // Auth.register will redirect to home.html on success
+        } catch (ex) {
+          console.error(ex);
+          err.textContent = ex.message || 'Register failed';
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

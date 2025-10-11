@@ -1,5 +1,6 @@
 /***** CONFIG *****/
-const API_BASE = 'http://localhost:8080/api';
+/*const API_BASE = 'http://localhost:8080/api';*/
+const API_BASE = 'https://parkshareback-abc2431cd8e9.herokuapp.com/api';
 const byId = (id) => document.getElementById(id);
 
 /***** SIMPLE FETCH WRAPPER (adds JWT automatically) *****/
